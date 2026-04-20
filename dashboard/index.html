@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Acceso Internet Fijo - Colombia (ODS 9)</title>
+    
+    <!-- CSS Libraries -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- JS Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar para Filtros -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fas fa-network-wired"></i>
+                <span>Internet Colombia</span>
+            </div>
+            <div class="filters-section">
+                <h3><i class="fas fa-filter"></i> Filtros Globales</h3>
+                
+                <div class="filter-group">
+                    <label for="filter-year">Año</label>
+                    <select id="filter-year">
+                        <option value="all">Todos los años</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="filter-dept">Departamento</label>
+                    <select id="filter-dept">
+                        <option value="all">Todos los departamentos</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="filter-tech">Tecnología</label>
+                    <select id="filter-tech">
+                        <option value="all">Todas las tecnologías</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="filter-company">Empresa</label>
+                    <select id="filter-company">
+                        <option value="all">Todas las empresas</option>
+                    </select>
+                </div>
+                
+                <button id="reset-filters" class="btn-reset">
+                    <i class="fas fa-sync-alt"></i> Resetear Filtros
+                </button>
+            </div>
+            
+            <div class="sidebar-footer">
+                <p>ODS 9: Industria, Innovación e Infraestructura</p>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="dashboard-header">
+                <h1>Panel de Control de Acceso a Internet Fijo</h1>
+                <div class="header-actions">
+                    <span id="last-update">Última actualización: 2026-04-10</span>
+                    <button id="dark-mode-toggle"><i class="fas fa-moon"></i></button>
+                </div>
+            </header>
+
+            <!-- KPI Cards -->
+            <section class="kpi-section">
+                <div class="kpi-card">
+                    <div class="kpi-icon"><i class="fas fa-users"></i></div>
+                    <div class="kpi-info">
+                        <h3>Total Accesos</h3>
+                        <p id="kpi-total-accesos">0</p>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon"><i class="fas fa-chart-line"></i></div>
+                    <div class="kpi-info">
+                        <h3>Crecimiento Trimestral</h3>
+                        <p id="kpi-growth">0%</p>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon"><i class="fas fa-microchip"></i></div>
+                    <div class="kpi-info">
+                        <h3>% Fibra Óptica</h3>
+                        <p id="kpi-fiber-pct">0%</p>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon"><i class="fas fa-bolt"></i></div>
+                    <div class="kpi-info">
+                        <h3>Vel. Descarga Prom.</h3>
+                        <p id="kpi-avg-speed">0 Mbps</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Map and Time Series -->
+            <section class="grid-section top-grid">
+                <div class="chart-container map-box">
+                    <h3><i class="fas fa-map-marker-alt"></i> Distribución por Departamentos</h3>
+                    <div id="colombia-map"></div>
+                </div>
+                <div class="chart-container timeline-box">
+                    <h3><i class="fas fa-history"></i> Evolución de Accesos</h3>
+                    <canvas id="timeline-chart"></canvas>
+                </div>
+            </section>
+
+            <!-- Secondary Charts -->
+            <section class="grid-section bottom-grid">
+                <div class="chart-container">
+                    <h3><i class="fas fa-laptop-code"></i> Accesos por Tecnología</h3>
+                    <canvas id="tech-chart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3><i class="fas fa-pie-chart"></i> Participación por Segmento</h3>
+                    <canvas id="segment-chart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3><i class="fas fa-building"></i> Top 5 Empresas Operadoras</h3>
+                    <canvas id="company-chart"></canvas>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // Opcional: redefine este valor para apuntar a otro backend.
+        window.DASHBOARD_API_URL = 'http://localhost:8001/api/internet-data';
+    </script>
+    <!-- GeoJSON Mock / Load Data Script -->
+    <script src="app.js"></script>
+</body>
+</html>
